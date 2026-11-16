@@ -1,0 +1,79 @@
+{%- liquid
+  assign author_obj = article.metafields.custom.author.value
+  assign author_name = author_obj.name.value | default: article.author
+  assign author_url = author_obj.link.value | default: author_obj.system.url
+
+  assign published = article.published_at
+  assign updated = article.metafields.custom.last_updated.value
+  assign pub_day = published | date: '%%b %-d, %Y'
+  assign upd_day = updated | date: '%%b %-d, %Y'
+  assign uid = section.id | default: 'blog-meta'
+-%}
+
+<div class="blog-meta" id="blog-meta-{{ uid }}">
+  <p class="blog-meta__line">
+    {%- if author_name != blank -%}
+      <span class="blog-meta__item">Written by
+        {%- if author_url != blank %}
+          <a href="{{ author_url }}">{{ author_name }}</a>
+        {%- else %}
+          <strong>{{ author_name }}</strong>
+        {%- endif -%}
+      </span>
+      <span class="blog-meta__sep">·</span>
+    {%- endif -%}
+
+    <span class="blog-meta__item">Published: <time datetime="{{ pub_day }}">{{ published | date: '%B %-d, %Y' }}</time></span>
+
+    {%- if updated != blank -%}
+      <span class="blog-meta__sep">·</span>
+      <span class="blog-meta__item">Updated: <time datetime="{{ upd_day }}">{{ updated | date: '%B %-d, %Y' }}</time></span>
+    {%- endif -%}
+
+    {%- if article.tags.size > 0 -%}
+      <span class="blog-meta__sep">·</span>
+      <span class="blog-meta__item">{{ article.tags | join: ', ' }}</span>
+    {%- endif -%}
+  </p>
+</div>
+
+<style>
+  .blog-meta { max-width: 760px; margin: 0 auto 28px; padding: 0 16px; color: #666; text-align: left; }
+  .blog-meta__line {
+    margin: 0; font-size: 13px; line-height: 1.7; letter-spacing: .03em;
+    display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0; row-gap: 2px;
+  }
+  .blog-meta__item { white-space: nowrap; }
+  .blog-meta__item a,
+  .blog-meta__item strong { color: #111 !important; font-weight: 400; }
+  .blog-meta__item a {
+    text-decoration: underline !important; text-underline-offset: 3px;
+    background-image: none !important;
+  }
+  .blog-meta__item a::before, .blog-meta__item a::after { display: none !important; }
+  .blog-meta__item a:hover { color: #555 !important; }
+  .blog-meta__sep { margin: 0 8px; }
+  .blog-meta.is-moved { max-width: none; margin: 16px 0 32px; padding: 0; }
+  @media (max-width: 749px) {
+    .blog-meta__line { font-size: 12.5px; flex-direction: column; align-items: flex-start; row-gap: 2px; }
+    .blog-meta__sep { display: none; }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var meta = document.getElementById('blog-meta-{{ uid }}');
+    var postTitle = {{ article.title | json }}.trim().toLowerCase();
+    var title = null, biggest = 0;
+    document.querySelectorAll('h1, h2, .h1, .h2, p, div, span').forEach(function (el) {
+      if (el.children.length) return;
+      if (el.textContent.trim().toLowerCase() !== postTitle) return;
+      var size = parseFloat(getComputedStyle(el).fontSize);
+      if (size > biggest) { biggest = size; title = el; }
+    });
+    if (meta && title) {
+      title.insertAdjacentElement('afterend', meta);
+      meta.classList.add('is-moved');
+    }
+  });
+</script>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shimansky Gift Unwrap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap">
+<style>
+/* One full-height 9:16 stage, centred on black like the film itself; the item list rises over the closing frame. Single dark look by choice. */
+:root{
+  --bg:#000; --fg:#f2f2f2; --muted:rgba(255,255,255,.62); --line:rgba(255,255,255,.14);
+  --panel:rgba(10,14,18,.86); --glow:rgba(120,210,220,.55); --teal:#2c8a94;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --body:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);margin:0;overflow:hidden;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px));
+  display:grid;place-items:center;-webkit-user-select:none;user-select:none}
+.stage{position:relative;height:100%;max-height:100%;aspect-ratio:9/16;max-width:100vw;background:#000;
+  touch-action:none;cursor:grab;outline:none;overflow:hidden}
+.stage:active{cursor:grabbing}
+.stage:focus-visible{box-shadow:0 0 0 2px var(--glow) inset}
+canvas,video{position:absolute;inset:0;width:100%;height:100%;display:block}
+video{object-fit:cover;opacity:0;transition:opacity .25s ease;pointer-events:none}
+video.on{opacity:1}
+.hint{position:absolute;left:50%;top:48%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;
+  border:1.5px solid var(--glow);pointer-events:none;animation:pulse 1.8s ease-out infinite}
+.hint::after{content:"";position:absolute;inset:30px;border-radius:50%;background:var(--glow)}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.caption{position:absolute;left:0;right:0;bottom:calc(7% + env(safe-area-inset-bottom,0px));text-align:center;
+  font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);pointer-events:none;
+  text-shadow:0 1px 6px #000,0 0 2px #000;transition:opacity .3s ease}
+.meter{position:absolute;left:30%;right:30%;bottom:calc(5% + env(safe-area-inset-bottom,0px));height:2px;
+  background:var(--line);border-radius:2px;overflow:hidden;pointer-events:none;transition:opacity .3s ease}
+.meter i{display:block;height:100%;width:0;background:var(--glow)}
+.hidden{opacity:0}
+.hint.hidden{visibility:hidden;animation:none}
+.loading{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);background:#000}
+
+/* The item list */
+.list{position:absolute;inset:auto 0 0 0;max-height:78%;display:flex;flex-direction:column;
+  background:var(--panel);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);border-radius:18px 18px 0 0;
+  padding:22px 18px calc(18px + env(safe-area-inset-bottom,0px));
+  transform:translateY(100%);transition:transform .7s cubic-bezier(.2,.8,.2,1);cursor:auto;touch-action:pan-y}
+.list.open{transform:none}
+.list h2{font-family:var(--display);font-weight:500;font-size:28px;line-height:1.1;margin:0;text-align:center}
+.list .sub{margin:4px 0 14px;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.06em}
+.items{list-style:none;margin:0;padding:0;overflow-y:auto;display:grid;gap:10px;min-height:0;-webkit-user-select:text;user-select:text}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:8px;
+  border:1px solid var(--line);border-radius:10px}
+.item img,.item .ph{width:64px;height:64px;border-radius:6px;object-fit:cover;display:block}
+.item .ph{background:linear-gradient(135deg,#123a40,#0b1a1e);display:grid;place-items:center;color:var(--muted);font-size:11px;letter-spacing:.1em}
+.item b{display:block;font-weight:500;font-size:15px}
+.item span{display:block;color:var(--muted);font-size:13px}
+.item a{color:var(--fg);text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:999px;padding:7px 12px;white-space:nowrap}
+.item a:hover{border-color:var(--glow)}
+.actions{display:flex;justify-content:center;margin-top:14px}
+.replay{background:transparent;color:var(--fg);border:1px solid rgba(255,255,255,.35);border-radius:999px;
+  padding:9px 20px;font:500 12px var(--body);letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+.replay:focus-visible,.item a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.hint{animation:none}.list{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage" tabindex="0" role="button" aria-label="Gift box. Drag the ribbon to untie it, or press Enter.">
+  <canvas id="cv"></canvas>
+  <video id="vid" src="reveal.mp4" playsinline preload="auto"></video>
+  <div class="hint" id="hint" aria-hidden="true"></div>
+  <div class="caption" id="caption">Drag the ribbon to untie</div>
+  <div class="meter hidden" id="meter" aria-hidden="true"><i id="meterFill"></i></div>
+
+  <section class="list" id="list" aria-labelledby="listTitle" aria-hidden="true">
+    <h2 id="listTitle">Inside the box</h2>
+    <p class="sub">Example items. Replace with the real gift list.</p>
+    <ul class="items" id="items"></ul>
+    <div class="actions"><button class="replay" id="replay">Tie it again</button></div>
+  </section>
+
+  <div class="loading" id="loading">Loading</div>
+</div>
+
+<script>
+/* ---------- The list shown after the reveal: edit these ---------- */
+const ITEMS = [
+  { name: 'Yellow diamond ring', note: 'The ring from the film', price: 'Price on request', img: 'ring.jpg', link: 'https://www.shimansky.com' },
+  { name: 'Item two', note: 'Short description', price: 'R 0', img: '', link: 'https://www.shimansky.com' },
+  { name: 'Item three', note: 'Short description', price: 'R 0', img: '', link: 'https://www.shimansky.com' },
+  { name: 'Item four', note: 'Short description', price: 'R 0', img: '', link: 'https://www.shimansky.com' },
+];
+
+(() => {
+  const FRAMES = 84;
+  const stage = document.getElementById('stage'), cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  const vid = document.getElementById('vid'), hint = document.getElementById('hint'), caption = document.getElementById('caption');
+  const meter = document.getElementById('meter'), meterFill = document.getElementById('meterFill');
+  const list = document.getElementById('list'), replay = document.getElementById('replay'), loading = document.getElementById('loading');
+
+  // Build the item list
+  const ul = document.getElementById('items');
+  for (const it of ITEMS) {
+    const li = document.createElement('li'); li.className = 'item';
+    const pic = it.img ? `<img src="${it.img}" alt="${it.name}">` : `<div class="ph" aria-hidden="true">IMAGE</div>`;
+    li.innerHTML = `${pic}<div><b>${it.name}</b><span>${it.note}</span><span>${it.price}</span></div>
+      <a href="${it.link}" target="_blank" rel="noopener">View</a>`;
+    ul.appendChild(li);
+  }
+  list.addEventListener('pointerdown', e => e.stopPropagation());
+
+  // Preload every untie frame so dragging is instant
+  const imgs = []; let loaded = 0;
+  for (let i = 1; i <= FRAMES; i++) {
+    const im = new Image();
+    im.onload = im.onerror = () => {
+      loaded++;
+      loading.textContent = 'Loading ' + Math.round(loaded / FRAMES * 100) + '%';
+      if (loaded === FRAMES) { loading.hidden = true; draw(); }
+    };
+    im.src = 'frames/f' + String(i).padStart(3, '0') + '.jpg';
+    imgs.push(im);
+  }
+
+  function size() {
+    const r = stage.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+    draw();
+  }
+  new ResizeObserver(size).observe(stage);
+
+  // p = how far the ribbon is untied (0 tied, 1 fully undone). It only changes while someone pulls.
+  let p = 0, target = 0, state = 'idle';       // idle | dragging | finishing | reveal | done
+  function draw() {
+    const im = imgs[Math.min(FRAMES - 1, Math.round(p * (FRAMES - 1)))];
+    if (!im || !im.complete || !im.naturalWidth) return;
+    const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight);
+    const w = im.naturalWidth * s, h = im.naturalHeight * s;
+    ctx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h);
+    meterFill.style.width = (p * 100).toFixed(1) + '%';
+  }
+
+  // Unlock sound on the first touch, so the reveal can play with audio later
+  let unlocked = false;
+  function unlock() {
+    if (unlocked) return; unlocked = true;
+    vid.muted = false;
+    vid.play().then(() => { vid.pause(); vid.currentTime = 0; }).catch(() => { vid.muted = true; });
+  }
+
+  let start = null, base = 0;
+  stage.addEventListener('pointerdown', e => {
+    if (state !== 'idle' || loaded < FRAMES) return;
+    unlock();
+    state = 'dragging'; start = { x: e.clientX, y: e.clientY }; base = target;   // carry on from where it was left
+    stage.setPointerCapture(e.pointerId);
+    hint.classList.add('hidden'); caption.classList.add('hidden'); meter.classList.remove('hidden');
+  });
+  stage.addEventListener('pointermove', e => {
+    if (state !== 'dragging') return;
+    const h = stage.getBoundingClientRect().height;
+    const dist = Math.hypot(e.clientX - start.x, e.clientY - start.y);
+    target = Math.min(1, base + dist / (h * 0.42));   // pull in any direction; about 40% of the screen unties it
+  });
+  const release = () => {
+    if (state !== 'dragging') return;
+    state = 'idle';                               // let go: the ribbon stays exactly where it is
+    if (target < 1) { caption.textContent = 'Keep pulling to untie'; caption.classList.remove('hidden'); }
+  };
+  stage.addEventListener('pointerup', release);
+  stage.addEventListener('pointercancel', release);
+  stage.addEventListener('keydown', e => {          // keyboard: each Enter/Space pulls a bit further
+    if ((e.key === 'Enter' || e.key === ' ') && state === 'idle' && loaded === FRAMES && e.target === stage) {
+      e.preventDefault(); unlock();
+      target = Math.min(1, target + 0.25);
+      hint.classList.add('hidden'); meter.classList.remove('hidden');
+      caption.textContent = 'Press Enter to keep pulling';
+    }
+  });
+
+  function reveal() {
+    state = 'reveal';
+    caption.classList.add('hidden'); meter.classList.add('hidden');
+    vid.currentTime = 0;
+    vid.classList.add('on');
+    vid.play().catch(() => { vid.muted = true; vid.play(); });
+  }
+  vid.addEventListener('ended', () => {
+    state = 'done';
+    list.classList.add('open'); list.setAttribute('aria-hidden', 'false');
+    setTimeout(() => replay.focus({ preventScroll: true }), 700);
+  });
+  replay.addEventListener('click', () => {
+    list.classList.remove('open'); list.setAttribute('aria-hidden', 'true');
+    vid.pause(); vid.classList.remove('on');
+    p = target = 0; state = 'idle'; draw();
+    caption.textContent = 'Drag the ribbon to untie';
+    hint.classList.remove('hidden'); caption.classList.remove('hidden');
+    stage.focus();
+  });
+
+  // Ease the frame towards the pull; the gift only opens once the ribbon is fully undone
+  let last = performance.now();
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (state === 'dragging' || state === 'idle') {
+      const before = p;
+      p += (target - p) * Math.min(1, dt * 14);
+      if (Math.abs(target - p) < 0.002) p = target;
+      if (p !== before) draw();
+      if (p >= 1) reveal();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
