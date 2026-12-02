@@ -877,6 +877,218 @@
           margin: 0;
         }
       }
+      /* phones: one gift per row, full width */
+      @media (max-width: 760px) {
+        .grid {
+          grid-template-columns: minmax(0, 1fr) !important;
+          row-gap: 34px !important;
+          padding: 24px 16px 36px !important;
+        }
+        .more {
+          grid-column: auto;
+        }
+        .card__teaser {
+          font-size: 11.5px;
+        }
+        .card__name {
+          font-size: 15px;
+        }
+        .card__price {
+          font-size: 14px;
+        }
+        .wrap__hint {
+          font-size: 11px;
+          letter-spacing: 0.18em;
+        }
+        .wrap__dot {
+          width: 52px;
+          height: 52px;
+          margin: -26px 0 0 -26px;
+        }
+        .wrap__dot::after {
+          inset: 19px;
+        }
+      }
+      /* ---------- Edit display panel ---------- */
+      .bar__btn {
+        background: none;
+        border: 0;
+        border-left: 1px solid var(--line);
+        font: inherit;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .nav__edit {
+        color: #9a7b3c !important;
+      }
+      .editor__scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(10, 12, 16, 0.28);
+      }
+      .editor {
+        position: fixed;
+        z-index: 61;
+        top: 86px;
+        right: 24px;
+        width: 340px;
+        max-height: calc(100vh - 110px);
+        overflow: auto;
+        background: #fff;
+        color: #111;
+        border: 1px solid #e3e3e3;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+        padding: 20px 22px 22px;
+        font-size: 13px;
+      }
+      .editor[hidden],
+      .editor__scrim[hidden] {
+        display: none;
+      }
+      .editor__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+      .editor h2 {
+        margin: 0;
+        font-weight: 400;
+        font-size: 13px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      .editor__close {
+        border: 0;
+        background: none;
+        font-size: 26px;
+        line-height: 1;
+        width: 40px;
+        height: 40px;
+        margin: -8px -10px -8px 0;
+        cursor: pointer;
+        color: #333;
+      }
+      .editor__row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .editor__label {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #333;
+        padding: 0;
+      }
+      .editor__note {
+        margin: 6px 0 0;
+        font-size: 12px;
+        color: #777;
+        line-height: 1.45;
+      }
+      .stepper {
+        display: flex;
+        border: 1px solid #d6d6d6;
+      }
+      .stepper button {
+        width: 40px;
+        height: 40px;
+        border: 0;
+        background: #fafafa;
+        font-size: 18px;
+        cursor: pointer;
+        color: #111;
+      }
+      .stepper input {
+        width: 48px;
+        border: 0;
+        border-left: 1px solid #e3e3e3;
+        border-right: 1px solid #e3e3e3;
+        text-align: center;
+        font: inherit;
+        font-size: 15px;
+        -moz-appearance: textfield;
+      }
+      .stepper input::-webkit-outer-spin-button,
+      .stepper input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
+      .editor__cols {
+        border: 0;
+        border-top: 1px solid #eee;
+        margin: 18px 0 0;
+        padding: 16px 0 0;
+      }
+      #colList {
+        margin-top: 10px;
+        display: grid;
+        gap: 2px;
+      }
+      .colopt {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 2px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .colopt input {
+        width: 18px;
+        height: 18px;
+        accent-color: #111;
+        margin: 0;
+      }
+      .colopt small {
+        margin-left: auto;
+        color: #999;
+        font-size: 12px;
+      }
+      .editor__actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px solid #eee;
+      }
+      .ebtn {
+        min-height: 44px;
+        border: 1px solid #111;
+        background: #fff;
+        color: #111;
+        font: inherit;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+      .ebtn--dark {
+        background: #111;
+        color: #fff;
+      }
+      @media (max-width: 980px) {
+        .nav a.nav__edit {
+          display: block;
+        }
+      }
+      @media (max-width: 760px) {
+        /* phones: a sheet that slides up from the bottom */
+        .editor {
+          top: auto;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          width: auto;
+          max-height: 82vh;
+          border: 0;
+          border-radius: 14px 14px 0 0;
+          padding: 18px 18px calc(18px + env(safe-area-inset-bottom, 0px));
+        }
+      }
     </style>
   </head>
   <body>
@@ -909,6 +1121,7 @@
           <a href="https://shimansky.com/pages/contact">Contact</a>
           <a class="nav__extra" href="#">Search</a
           ><a class="nav__extra" href="#">Account</a>
+          <a class="nav__edit" href="#edit" data-edit>Edit display</a>
         </nav>
         <div class="icons">
           <a href="#">Search</a><a href="#">Account</a><a href="#">Cart</a>
@@ -924,12 +1137,68 @@
     </section>
 
     <div class="bar">
-      <div class="bar__count" id="count">28 products</div>
+      <div class="bar__count" id="count">6 gifts, wrapped</div>
       <div class="bar__btn">Sort by <span aria-hidden="true">⌄</span></div>
-      <div class="bar__btn">Filter</div>
+      <button class="bar__btn" type="button" data-edit>Filter</button>
     </div>
 
     <main class="grid" id="grid"></main>
+
+    <!-- Edit display: number of gifts, collections, shuffle -->
+    <div class="editor__scrim" id="editorScrim" hidden></div>
+    <aside
+      class="editor"
+      id="editor"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="editorTitle"
+      hidden
+    >
+      <div class="editor__head">
+        <h2 id="editorTitle">Edit display</h2>
+        <button
+          type="button"
+          class="editor__close"
+          id="editorClose"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+      </div>
+      <div class="editor__row">
+        <span class="editor__label">Gifts on display</span>
+        <div class="stepper">
+          <button type="button" id="cntDown" aria-label="Fewer gifts">
+            &minus;
+          </button>
+          <input
+            id="cntInput"
+            type="number"
+            inputmode="numeric"
+            min="1"
+            value="6"
+            aria-label="Number of gifts"
+          />
+          <button type="button" id="cntUp" aria-label="More gifts">+</button>
+        </div>
+      </div>
+      <p class="editor__note" id="cntNote"></p>
+      <fieldset class="editor__cols">
+        <legend class="editor__label">Collections</legend>
+        <p class="editor__note">
+          Tick one or more to show only those. None ticked shows all.
+        </p>
+        <div id="colList"></div>
+      </fieldset>
+      <div class="editor__actions">
+        <button type="button" class="ebtn ebtn--dark" id="shuffleBtn">
+          Randomize
+        </button>
+        <button type="button" class="ebtn" id="resetBtn">
+          Reset to default
+        </button>
+      </div>
+    </aside>
 
     <button class="shake" id="shake" type="button" hidden>
       <svg
@@ -1006,6 +1275,7 @@
       })();
 
       /* Tiles in page order: editorial images, products (name, price, photo, link) and the "Shop more" block. */
+      /* Every product, under the collection heading it originally sat in. */
       const TILES = [
         {
           type: "ed",
@@ -1238,7 +1508,7 @@
 
       /* Ribbon colours, repeating across the products */
       const RIBBONS = ["red", "emerald", "black"];
-      const RIBBON_RGB = { red: [200, 28, 44], emerald: [18, 110, 72] };
+      const RIBBON_RGB = { red: [242, 72, 86], emerald: [46, 176, 118] }; // bright festive red and green
 
       /* Ribbon animation: 81 frames in 4 sprite sheets (7 × 3 frames, 450 × 800 each), recoloured as they draw */
       const SHEETS = [
@@ -1270,50 +1540,119 @@
 
       const grid = document.getElementById("grid");
       const wraps = [];
-      let n = 0;
-      for (const t of TILES) {
-        if (t.type === "ed") {
-          const d = document.createElement("div");
-          d.className = "ed";
-          d.innerHTML = `<img src="${t.img}" alt="${t.label}">`;
-          grid.appendChild(d);
-          continue;
+
+      /* ---------- WHAT'S ON DISPLAY ----------
+         Default: these 6 gifts. The "Edit display" panel (in the menu) changes the
+         number shown, picks collections, or shuffles. Settings are remembered in this browser. */
+      const DEFAULT_PICKS = [
+        "Iconic Millennium Diamond Pendant",
+        "Pear Tanzanite Halo Stud Earrings",
+        "Frameless Diamond Drop Necklace",
+        "Fancy Yellow Diamond Dress Ring",
+        "My Girl Drop Diamond Earrings",
+        "Saturn Oval Diamond Solitaire Ring",
+      ];
+      const DEFAULT_COUNT = 6;
+
+      // every product, tagged with the collection it sat under (duplicates dropped)
+      const PRODUCTS = [];
+      const COLLECTIONS = [];
+      {
+        let col = "Gifting";
+        const seen = new Set();
+        for (const t of TILES) {
+          if (t.type === "ed") {
+            col = t.label;
+            if (!COLLECTIONS.includes(col)) COLLECTIONS.push(col);
+            continue;
+          }
+          if (t.type !== "p" || seen.has(t.name)) continue;
+          seen.add(t.name);
+          PRODUCTS.push({ ...t, collection: col });
         }
-        if (t.type === "more") {
-          const d = document.createElement("div");
-          d.className = "more";
-          d.innerHTML = `<h2>SHOP MORE</h2><p>Explore the full collection</p><a class="btn" href="https://shimansky.com/collections">Shop now</a>
-      <button class="btn rewrap" type="button" id="rewrap">Wrap them again</button>`;
-          grid.appendChild(d);
-          continue;
-        }
-        const ribbon = RIBBONS[n % RIBBONS.length];
-        n++;
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML = `
-    <div class="card__media">
-      <img class="product" src="${t.img}" alt="${t.name}">
-      <div class="wrap" tabindex="0" role="button" aria-label="Wrapped gift. Drag the ribbon to untie it, or press Enter.">
-        <canvas></canvas>
-        <div class="wrap__dot" aria-hidden="true"></div>
-        <p class="wrap__hint">${coarse ? "Swipe the ribbon" : "Drag the ribbon to untie"}</p>
-        <div class="wrap__meter" aria-hidden="true"><i></i></div>
-      </div>
-    </div>
-    <div class="card__text">
-      <p class="card__teaser">A gift, wrapped</p>
-      <div class="card__info">
-        <h3 class="card__name"><a href="${t.link}" style="text-decoration:none">${t.name}</a></h3>
-        <p class="card__price">${t.price === "Enquire" ? `<a href="https://shimansky.com/pages/contact">Enquire</a>` : t.price}</p>
-      </div>
-    </div>`;
-        grid.appendChild(card);
-        card.querySelector(".card__media").addEventListener("click", () => {
-          if (card.classList.contains("open")) location.href = t.link;
-        });
-        wraps.push(makeWrap(card, ribbon));
       }
+
+      const STORE_KEY = "gift-display-v1";
+      let view = { count: DEFAULT_COUNT, collections: [], order: null };
+      try {
+        const v = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+        if (v && typeof v.count === "number") view = { ...view, ...v };
+      } catch (e) {}
+      const saveView = () => {
+        try {
+          localStorage.setItem(STORE_KEY, JSON.stringify(view));
+        } catch (e) {}
+      };
+
+      function pool() {
+        return view.collections.length
+          ? PRODUCTS.filter((p) => view.collections.includes(p.collection))
+          : PRODUCTS;
+      }
+      function chosen() {
+        const list = pool();
+        let ordered;
+        if (view.order) {
+          // shuffled: keep the shuffled order, then anything not in it
+          const rank = new Map(view.order.map((nm, i) => [nm, i]));
+          ordered = [...list].sort(
+            (a, b) => (rank.get(a.name) ?? 1e9) - (rank.get(b.name) ?? 1e9),
+          );
+        } else if (!view.collections.length) {
+          // default: the six picks first, then the rest in page order
+          const picks = DEFAULT_PICKS.map((nm) =>
+            list.find((p) => p.name === nm),
+          ).filter(Boolean);
+          ordered = [...picks, ...list.filter((p) => !picks.includes(p))];
+        } else ordered = list;
+        return ordered.slice(
+          0,
+          Math.max(1, Math.min(view.count, ordered.length)),
+        );
+      }
+
+      function render() {
+        grid.innerHTML = "";
+        wraps.length = 0;
+        const items = chosen();
+        items.forEach((t, n) => {
+          const ribbon = RIBBONS[n % RIBBONS.length];
+          const card = document.createElement("article");
+          card.className = "card";
+          card.innerHTML = `
+      <div class="card__media">
+        <img class="product" src="${t.img}" alt="${t.name}">
+        <div class="wrap" tabindex="0" role="button" aria-label="Wrapped gift. Drag the ribbon to untie it, or press Enter.">
+          <canvas></canvas>
+          <div class="wrap__dot" aria-hidden="true"></div>
+          <p class="wrap__hint">${coarse ? "Swipe the ribbon" : "Drag the ribbon to untie"}</p>
+          <div class="wrap__meter" aria-hidden="true"><i></i></div>
+        </div>
+      </div>
+      <div class="card__text">
+        <p class="card__teaser">A gift, wrapped</p>
+        <div class="card__info">
+          <h3 class="card__name"><a href="${t.link}" style="text-decoration:none">${t.name}</a></h3>
+          <p class="card__price">${t.price === "Enquire" ? `<a href="https://shimansky.com/pages/contact">Enquire</a>` : t.price}</p>
+        </div>
+      </div>`;
+          grid.appendChild(card);
+          card.querySelector(".card__media").addEventListener("click", () => {
+            if (card.classList.contains("open")) location.href = t.link;
+          });
+          wraps.push(makeWrap(card, ribbon));
+        });
+        const more = document.createElement("div");
+        more.className = "more";
+        more.innerHTML = `<h2>SHOP MORE</h2><p>Explore the full gifting collection</p><a class="btn" href="https://shimansky.com/collections/gifting">Shop now</a>
+      <button class="btn rewrap" type="button" id="rewrap">Wrap them again</button>`;
+        grid.appendChild(more);
+        document.getElementById("count").textContent =
+          items.length +
+          (items.length === 1 ? " gift" : " gifts") +
+          ", wrapped";
+      }
+      render();
 
       function makeWrap(card, ribbon) {
         const wrap = card.querySelector(".wrap"),
@@ -1471,11 +1810,11 @@
           const lum = 0.299 * r + 0.587 * g + 0.114 * b;
           let cr, cg, cb;
           if (black) {
-            const v = Math.min(1, 0.03 + 1.25 * Math.pow(lum, 1.6));
+            const v = Math.min(1, 0.2 + 1.25 * Math.pow(lum, 1.2)); // bright charcoal satin
             cr = cg = cb = v;
           } else {
-            const k = Math.min(1.25, 0.22 + 1.5 * lum),
-              hi = Math.max(0, lum - 0.55) * 0.9;
+            const k = Math.min(1.45, 0.5 + 1.6 * lum),
+              hi = Math.max(0, lum - 0.5) * 1.1;
             cr = Math.min(1, (T[0] / 255) * k + hi);
             cg = Math.min(1, (T[1] / 255) * k + hi);
             cb = Math.min(1, (T[2] / 255) * k + hi);
@@ -1486,9 +1825,90 @@
         }
         ctx.putImageData(img, 0, 0);
       }
-      document
-        .getElementById("rewrap")
-        .addEventListener("click", () => wraps.forEach((w) => w.reset()));
+      /* ---------- Edit display panel ---------- */
+      (() => {
+        const ed = document.getElementById("editor"),
+          scrim = document.getElementById("editorScrim");
+        const input = document.getElementById("cntInput"),
+          note = document.getElementById("cntNote");
+        const list = document.getElementById("colList");
+        list.innerHTML = COLLECTIONS.map((c) => {
+          const n = PRODUCTS.filter((p) => p.collection === c).length;
+          return `<label class="colopt"><input type="checkbox" value="${c}"> ${c} <small>${n}</small></label>`;
+        }).join("");
+        const boxes = [...list.querySelectorAll("input")];
+        const shown = () => Math.max(1, Math.min(view.count, pool().length));
+        function sync() {
+          input.max = pool().length;
+          input.value = shown();
+          boxes.forEach(
+            (b) => (b.checked = view.collections.includes(b.value)),
+          );
+          note.textContent =
+            `Showing ${shown()} of ${pool().length}` +
+            (view.collections.length
+              ? ` from ${view.collections.join(", ")}`
+              : " across all collections") +
+            (view.order ? ", shuffled" : "") +
+            ".";
+        }
+        function apply() {
+          saveView();
+          render();
+          sync();
+        }
+        const setCount = (v) => {
+          view.count = Math.max(1, Math.min(pool().length, Math.round(v) || 1));
+          apply();
+        };
+        document.getElementById("cntDown").onclick = () =>
+          setCount(shown() - 1);
+        document.getElementById("cntUp").onclick = () => setCount(shown() + 1);
+        input.addEventListener("change", () => setCount(+input.value));
+        boxes.forEach((b) =>
+          b.addEventListener("change", () => {
+            view.collections = boxes
+              .filter((x) => x.checked)
+              .map((x) => x.value);
+            apply();
+          }),
+        );
+        document.getElementById("shuffleBtn").onclick = () => {
+          const names = PRODUCTS.map((p) => p.name);
+          for (let i = names.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [names[i], names[j]] = [names[j], names[i]];
+          }
+          view.order = names;
+          apply();
+        };
+        document.getElementById("resetBtn").onclick = () => {
+          view = { count: DEFAULT_COUNT, collections: [], order: null };
+          apply();
+        };
+        const open = (on) => {
+          ed.hidden = scrim.hidden = !on;
+          if (on) {
+            sync();
+            document.getElementById("editorClose").focus();
+          }
+        };
+        document.querySelectorAll("[data-edit]").forEach((el) =>
+          el.addEventListener("click", (e) => {
+            e.preventDefault();
+            open(true);
+          }),
+        );
+        document.getElementById("editorClose").onclick = () => open(false);
+        scrim.onclick = () => open(false);
+        addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && !ed.hidden) open(false);
+        });
+        if (location.hash === "#edit") open(true);
+      })();
+      grid.addEventListener("click", (e) => {
+        if (e.target.closest("#rewrap")) wraps.forEach((w) => w.reset());
+      });
 
       /* ---------- SHAKE TO UNWRAP ----------
         untie ribbon one by one 
