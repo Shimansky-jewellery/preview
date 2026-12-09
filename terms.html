@@ -13,166 +13,171 @@
       href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
-  <style>
-    /* Book2Earn brand guidelines */
-    :root {
-      --b2e-green: #37bb89; /* primary */
-      --b2e-grey: #525252; /* secondary: text, buttons */
-      --b2e-blue: #0073b0; /* secondary: links */
-      --b2e-bg: #f3f5f4; /* light neutral page background */
-    }
-    nav {
-      /* white bar so the green brand logo stands out; green line keeps the brand colour */
-      background-color: #fff;
-      border-bottom: 4px solid var(--b2e-green);
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-    }
-
-    .logo img {
-      display: block;
-      height: 36px;
-      width: auto;
-    }
-    body {
-      margin: 0;
-      font-family:
-        "Raleway",
-        -apple-system,
-        Segoe UI,
-        Helvetica,
-        Arial,
-        sans-serif;
-      /* Raleway's default numbers look like lowercase; use standard ones for clause numbers */
-      font-variant-numeric: lining-nums;
-      background: var(--b2e-bg);
-      color: var(--b2e-grey);
-      /* nav + content fill the screen exactly, so only the terms box scrolls */
-      display: flex;
-      flex-direction: column;
-      height: 100vh;
-      height: 100dvh;
-    }
-    .wrap {
-      max-width: 760px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      min-height: 0;
-      box-sizing: border-box;
-    }
-    a {
-      color: var(--b2e-blue);
-    }
-    h1,
-    h2 {
-      font-weight: 600;
-    }
-    h1.app {
-      font-size: 18px;
-      margin: 4px 0 10px;
-    }
-    .dl {
-      font-size: 13px;
-      margin-bottom: 8px;
-    }
-    #terms {
-      flex: 1;
-      overflow-y: auto;
-      background: #fff;
-      border: 1px solid #dde3e0;
-      border-radius: 8px;
-      padding: 8px 20px;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-    #terms h1 {
-      font-size: 20px;
-    }
-    #terms h2 {
-      font-size: 16px;
-      margin-top: 22px;
-    }
-    #terms table {
-      border-collapse: collapse;
-      width: 100%;
-      font-size: 13px;
-    }
-    #terms td,
-    #terms th {
-      border: 1px solid #ddd;
-      padding: 6px;
-      text-align: left;
-      vertical-align: top;
-    }
-    .hint {
-      font-size: 13px;
-      color: #8a6d3b;
-      margin: 10px 0 4px;
-    }
-    .accept {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      font-size: 14px;
-      margin: 6px 0 12px;
-    }
-    .accept.locked {
-      opacity: 0.45;
-    }
-    button {
-      padding: 14px;
-      font-size: 16px;
-      border: 0;
-      border-radius: 8px;
-      background: var(--b2e-grey);
-      color: #fff;
-      font-family: inherit;
-      font-weight: 600;
-    }
-    button {
-      cursor: pointer;
-    }
-    button:disabled {
-      background: #c4c4c4;
-      cursor: not-allowed;
-    }
-    /* Print / "Save as PDF": show the full Terms on paper, hide the app controls */
-    @media print {
-      body {
-        display: block;
-        height: auto;
-        background: #fff;
+    <style>
+      /* Book2Earn brand guidelines */
+      :root {
+        --b2e-green: #37bb89; /* primary */
+        --b2e-grey: #525252; /* secondary: text, buttons */
+        --b2e-blue: #0073b0; /* secondary: links */
+        --b2e-bg: #f3f5f4; /* light neutral page background */
       }
-      nav,
-      .dl,
-      .hint,
-      .accept,
-      button {
-        display: none !important;
+      nav {
+        /* white bar so the green brand logo stands out; green line keeps the brand colour */
+        background-color: #fff;
+        border-bottom: 4px solid var(--b2e-green);
+        padding: 10px 20px;
+        display: flex;
+        align-items: center;
+      }
+
+      .logo img {
+        display: block;
+        height: 36px;
+        width: auto;
+      }
+      body {
+        margin: 0;
+        font-family:
+          "Raleway",
+          -apple-system,
+          Segoe UI,
+          Helvetica,
+          Arial,
+          sans-serif;
+        /* Raleway's default numbers look like lowercase; use standard ones for clause numbers */
+        font-variant-numeric: lining-nums;
+        background: var(--b2e-bg);
+        color: var(--b2e-grey);
+        /* nav + content fill the screen exactly, so only the terms box scrolls */
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        height: 100dvh;
       }
       .wrap {
-        display: block;
-        max-width: none;
-        padding: 0;
+        max-width: 760px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-height: 0;
+        box-sizing: border-box;
+      }
+      a {
+        color: var(--b2e-blue);
+      }
+      h1,
+      h2 {
+        font-weight: 600;
+      }
+      h1.app {
+        font-size: 18px;
+        margin: 4px 0 10px;
+      }
+      .dl {
+        font-size: 13px;
+        margin-bottom: 8px;
       }
       #terms {
-        overflow: visible;
-        border: 0;
-        padding: 0;
-        font-size: 11pt;
+        flex: 1;
+        overflow-y: auto;
+        background: #fff;
+        border: 1px solid #dde3e0;
+        border-radius: 8px;
+        padding: 8px 20px;
+        font-size: 14px;
+        line-height: 1.5;
       }
-    }
-  </style>
+      #terms h1 {
+        font-size: 20px;
+      }
+      #terms h2 {
+        font-size: 16px;
+        margin-top: 22px;
+      }
+      #terms table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13px;
+      }
+      #terms td,
+      #terms th {
+        border: 1px solid #ddd;
+        padding: 6px;
+        text-align: left;
+        vertical-align: top;
+      }
+      .hint {
+        font-size: 13px;
+        color: #8a6d3b;
+        margin: 10px 0 4px;
+      }
+      .accept {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 14px;
+        margin: 6px 0 12px;
+      }
+      .accept.locked {
+        opacity: 0.45;
+      }
+      button {
+        padding: 14px;
+        font-size: 16px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--b2e-grey);
+        color: #fff;
+        font-family: inherit;
+        font-weight: 600;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:disabled {
+        background: #c4c4c4;
+        cursor: not-allowed;
+      }
+      /* Print / "Save as PDF": show the full Terms on paper, hide the app controls */
+      @media print {
+        body {
+          display: block;
+          height: auto;
+          background: #fff;
+        }
+        nav,
+        .dl,
+        .hint,
+        .accept,
+        button {
+          display: none !important;
+        }
+        .wrap {
+          display: block;
+          max-width: none;
+          padding: 0;
+        }
+        #terms {
+          overflow: visible;
+          border: 0;
+          padding: 0;
+          font-size: 11pt;
+        }
+      }
+    </style>
   </head>
   <body>
     <nav>
-      <a class="logo" href="/" aria-label="Book2Earn home">
-        <img src="book2earn-logo-horizontal.png" alt="Book2Earn" width="215" height="36" />
+      <a class="logo" href="book2earn.html" aria-label="Book2Earn home">
+        <img
+          src="book2earn-logo-horizontal.png"
+          alt="Book2Earn"
+          width="215"
+          height="36"
+        />
       </a>
     </nav>
     <div class="wrap">
@@ -185,18 +190,18 @@
         <h2>Important notice</h2>
         <p>
           These Terms and Conditions (the <strong>Terms</strong>) form a binding
-          agreement between you and My Light Holdings (Pty) Ltd. You accept them electronically, by an automated process,
-          when you have scrolled to the end of these Terms, ticked the
-          acceptance box and pressed <strong>"I Agree and Apply"</strong> in the
-          Book2Earn App. You must accept them before you submit your details for
-          approval.
+          agreement between you and My Light Holdings (Pty) Ltd. You accept them
+          electronically, by an automated process, when you have scrolled to the
+          end of these Terms, ticked the acceptance box and pressed
+          <strong>"I Agree and Apply"</strong> in the Book2Earn App. You must
+          accept them before you submit your details for approval.
         </p>
         <p>
           Please read them carefully, in particular the clauses printed in
-          <strong>bold</strong>, which limit My Light Holdings' liability (clause 15),
-          place risk and responsibility on you (clauses 8.7, 10, 14.3 and 15.5),
-          and confirm that referral commission is voluntary (clause 6). If you
-          do not agree, do not apply.
+          <strong>bold</strong>, which limit My Light Holdings' liability
+          (clause 15), place risk and responsibility on you (clauses 8.7, 10,
+          14.3 and 15.5), and confirm that referral commission is voluntary
+          (clause 6). If you do not agree, do not apply.
         </p>
         <p>
           <strong>Version:</strong> 1.0 · <strong>Effective date:</strong> [●] ·
@@ -205,9 +210,9 @@
         </p>
         <h2>1. The parties and their identities</h2>
         <p>
-          <strong>1.1 My Light Holdings.</strong> The programme is operated by the
-          following company, whose details are given here to meet section 43 of
-          the Electronic Communications and Transactions Act 25 of 2002
+          <strong>1.1 My Light Holdings.</strong> The programme is operated by
+          the following company, whose details are given here to meet section 43
+          of the Electronic Communications and Transactions Act 25 of 2002
           (<strong>ECTA</strong>):
         </p>
         <table>
@@ -267,31 +272,32 @@
         <p>
           <strong>1.2 My Light Holdings Parties.</strong> In these Terms,
           <strong>My Light Holdings</strong> means My Light Holdings (Pty) Ltd.
-          <strong>My Light Holdings Parties</strong> means My Light Holdings together with its
-          directors, officers, employees, store managers, team leaders, sales
-          consultants, contractors, agents, successors and permitted
-          cessionaries. Each My Light Holdings Party may rely on, and enforce, every
-          protection given to My Light Holdings in these Terms, including clauses 12, 13
-          and 15. This is a benefit for third parties (<em>stipulatio alteri</em
-          >), which each My Light Holdings Party accepts by relying on it.
+          <strong>My Light Holdings Parties</strong> means My Light Holdings
+          together with its directors, officers, employees, store managers, team
+          leaders, sales consultants, contractors, agents, successors and
+          permitted cessionaries. Each My Light Holdings Party may rely on, and
+          enforce, every protection given to My Light Holdings in these Terms,
+          including clauses 12, 13 and 15. This is a benefit for third parties
+          (<em>stipulatio alteri</em>), which each My Light Holdings Party
+          accepts by relying on it.
         </p>
         <p>
           <strong>1.3 No personal obligations of staff.</strong> No director,
-          employee or other My Light Holdings Party (other than My Light Holdings itself) has
-          any personal obligation or liability to you under these Terms. You
-          will not bring any claim arising from the programme against a
-          My Light Holdings Party personally, except in the case of that person's own
-          fraud.
+          employee or other My Light Holdings Party (other than My Light
+          Holdings itself) has any personal obligation or liability to you under
+          these Terms. You will not bring any claim arising from the programme
+          against a My Light Holdings Party personally, except in the case of
+          that person's own fraud.
         </p>
         <p>
-          <strong>1.4 Authority to bind My Light Holdings.</strong> Only a director of
-          My Light Holdings, acting in writing, may waive, vary or add to these Terms,
-          or agree any commission rate or arrangement not shown in the App. No
-          store manager, team leader, sales consultant or Travel Trade Desk
-          member may make a promise that binds My Light Holdings beyond what these Terms
-          and the Commission Schedule allow. All communications are role-based:
-          contact My Light Holdings through the Travel Trade Desk or the App, not
-          through any individual.
+          <strong>1.4 Authority to bind My Light Holdings.</strong> Only a
+          director of My Light Holdings, acting in writing, may waive, vary or
+          add to these Terms, or agree any commission rate or arrangement not
+          shown in the App. No store manager, team leader, sales consultant or
+          Travel Trade Desk member may make a promise that binds My Light
+          Holdings beyond what these Terms and the Commission Schedule allow.
+          All communications are role-based: contact My Light Holdings through
+          the Travel Trade Desk or the App, not through any individual.
         </p>
         <p>
           <strong>1.5 You.</strong> <strong>You</strong> or
@@ -304,10 +310,10 @@
           personally.
         </p>
         <p>
-          <strong>1.6 Other entities.</strong> These Terms apply only
-          to My Light Holdings (Pty) Ltd and its Participating Stores in South
-          Africa. They do not create rights or obligations with any other
-          related or affiliated entity, including any entity in the United States or
+          <strong>1.6 Other entities.</strong> These Terms apply only to My
+          Light Holdings (Pty) Ltd and its Participating Stores in South Africa.
+          They do not create rights or obligations with any other related or
+          affiliated entity, including any entity in the United States or
           Thailand.
         </p>
         <h2>2. Definitions and interpretation</h2>
@@ -330,8 +336,8 @@
             <tr>
               <td><strong>Approval</strong></td>
               <td>
-                My Light Holdings' written or in-App confirmation that your application
-                is accepted and your Partner ID is active
+                My Light Holdings' written or in-App confirmation that your
+                application is accepted and your Partner ID is active
               </td>
             </tr>
             <tr>
@@ -357,8 +363,8 @@
             <tr>
               <td><strong>Commission</strong></td>
               <td>
-                A voluntary referral commission that My Light Holdings may approve under
-                clause 6
+                A voluntary referral commission that My Light Holdings may
+                approve under clause 6
               </td>
             </tr>
             <tr>
@@ -393,8 +399,9 @@
             <tr>
               <td><strong>Participating Stores</strong></td>
               <td>
-                The My Light Holdings stores, showrooms and experience venues in Cape
-                Town that My Light Holdings designates in the App from time to time
+                The My Light Holdings stores, showrooms and experience venues in
+                Cape Town that My Light Holdings designates in the App from time
+                to time
               </td>
             </tr>
             <tr>
@@ -412,8 +419,8 @@
               <td><strong>My Light Holdings Materials</strong></td>
               <td>
                 All trade marks, names, logos, patented cut names, photographs,
-                videos, copy, designs and marketing material of My Light Holdings or its
-                affiliates
+                videos, copy, designs and marketing material of My Light
+                Holdings or its affiliates
               </td>
             </tr>
           </tbody>
@@ -441,9 +448,9 @@
           <strong>3.1 Automated transaction.</strong> By applying to join the
           programme, you agree to conclude these Terms by an automated
           transaction, as provided for in section 20 of ECTA. You interact with
-          the App, which acts as My Light Holdings' electronic agent. No My Light Holdings
-          employee needs to review or sign these Terms for the agreement to bind
-          both parties.
+          the App, which acts as My Light Holdings' electronic agent. No My
+          Light Holdings employee needs to review or sign these Terms for the
+          agreement to bind both parties.
         </p>
         <p>
           <strong>3.2 Opportunity to review.</strong> The App displays these
@@ -482,9 +489,10 @@
           profile.
         </p>
         <p>
-          <strong>3.7 Updated versions.</strong> When My Light Holdings amends these
-          Terms (clause 17.1), the App may ask you to accept the new version by
-          the same automated process before you can continue to use it.
+          <strong>3.7 Updated versions.</strong> When My Light Holdings amends
+          these Terms (clause 17.1), the App may ask you to accept the new
+          version by the same automated process before you can continue to use
+          it.
         </p>
         <h2>4. Eligibility, application and approval</h2>
         <p>
@@ -501,22 +509,22 @@
           and current information, which may include your full name, identity or
           passport number, business details, role, contact details, tax and VAT
           details, and payment details. You must keep it up to date in the App.
-          My Light Holdings may ask for supporting documents to verify your identity,
-          business and banking details.
+          My Light Holdings may ask for supporting documents to verify your
+          identity, business and banking details.
         </p>
         <p>
           <strong>4.3 Employer consent.</strong> If you are employed by, or
           contracted to, another business (for example a hotel, agency or DMC),
           you warrant that your employer or principal knows of and permits your
-          participation and your receipt of Commission. My Light Holdings may ask for
-          written proof of that consent, and may share your participation with
-          your employer or Mother Partner for that purpose.
+          participation and your receipt of Commission. My Light Holdings may
+          ask for written proof of that consent, and may share your
+          participation with your employer or Mother Partner for that purpose.
         </p>
         <p>
-          <strong>4.4 My Light Holdings' discretion.</strong> My Light Holdings may approve,
-          decline or defer any application at its sole discretion. It does not
-          have to give reasons. Submitting an application gives you no right to
-          Approval.
+          <strong>4.4 My Light Holdings' discretion.</strong> My Light Holdings
+          may approve, decline or defer any application at its sole discretion.
+          It does not have to give reasons. Submitting an application gives you
+          no right to Approval.
         </p>
         <p>
           <strong>4.5 One account per person.</strong> Each individual may hold
@@ -535,20 +543,20 @@
         <p>
           <strong>5.1 Independent parties.</strong> You participate as an
           independent party. Nothing in these Terms creates employment,
-          partnership, joint venture, franchise or agency between you and any
-          My Light Holdings Party. You are not entitled to any salary, leave, benefits
-          or employment protection from My Light Holdings.
+          partnership, joint venture, franchise or agency between you and any My
+          Light Holdings Party. You are not entitled to any salary, leave,
+          benefits or employment protection from My Light Holdings.
         </p>
         <p>
           <strong>5.2 No authority.</strong> You may not act for, bind or make
-          any representation on behalf of My Light Holdings, and you may not present
-          yourself as a My Light Holdings employee or representative.
+          any representation on behalf of My Light Holdings, and you may not
+          present yourself as a My Light Holdings employee or representative.
         </p>
         <p>
           <strong>5.3 No exclusivity or minimum.</strong> Participation is
           voluntary on both sides. You are not required to make any minimum
-          number of referrals, and you may work with other businesses. My Light Holdings
-          may appoint any number of other partners.
+          number of referrals, and you may work with other businesses. My Light
+          Holdings may appoint any number of other partners.
         </p>
         <p>
           <strong>5.4 Good faith.</strong> The programme rests on shared
@@ -561,8 +569,8 @@
           <strong
             >6.1 Voluntary on My Light Holdings' side. Referral commission is a
             voluntary, discretionary recognition of a successful introduction.
-            It is not compulsory. My Light Holdings is under no legal obligation to pay
-            commission on any referral, sale or Client, and no right to
+            It is not compulsory. My Light Holdings is under no legal obligation
+            to pay commission on any referral, sale or Client, and no right to
             commission arises merely because you made an introduction,
             registered a Client, or a Client bought something.</strong
           >
@@ -570,11 +578,11 @@
         <p>
           <strong>6.2 When a right arises.</strong> A right to payment arises
           only when all of the following have happened: (a) the sale is a
-          Qualifying Sale under clause 7.4; (b) My Light Holdings has approved the
-          Commission for that sale; and (c) the approved amount is shown as
+          Qualifying Sale under clause 7.4; (b) My Light Holdings has approved
+          the Commission for that sale; and (c) the approved amount is shown as
           "Approved" in your App account. Once Commission is approved in this
-          way, My Light Holdings will pay it in accordance with clause 8, subject only
-          to clauses 9 and 16.
+          way, My Light Holdings will pay it in accordance with clause 8,
+          subject only to clauses 9 and 16.
         </p>
         <p>
           <strong>6.3 Voluntary on your side.</strong> Your participation is
@@ -592,24 +600,26 @@
         <p>
           <strong>6.5 Commission Schedule.</strong> Indicative rates and split
           rules for each referral type are published in the Commission Schedule
-          in the App. My Light Holdings may change, suspend or withdraw the Commission
-          Schedule at any time, with effect for sales made after the change is
-          published. A change never reduces Commission already approved.
+          in the App. My Light Holdings may change, suspend or withdraw the
+          Commission Schedule at any time, with effect for sales made after the
+          change is published. A change never reduces Commission already
+          approved.
         </p>
         <p>
           <strong>6.6 No effect on the Client's price.</strong> Commission is
-          paid by My Light Holdings from its own margin. It must never be added to, or
-          disclosed as a charge on, the Client's price. You may not promise any
-          Client a discount, price or gift on My Light Holdings' behalf.
+          paid by My Light Holdings from its own margin. It must never be added
+          to, or disclosed as a charge on, the Client's price. You may not
+          promise any Client a discount, price or gift on My Light Holdings'
+          behalf.
         </p>
         <p>
           <strong>6.7 Calculation basis.</strong> Unless the Commission Schedule
           says otherwise, Commission is calculated on the amount actually
-          received by My Light Holdings for the Qualifying Sale, excluding VAT, duties,
-          shipping, insurance, gift-wrapping, third-party services, and any VAT
-          refund paid to the Client. Where a discount or commission reduction is
-          applied to close a sale, it is recorded on the invoice by code, and
-          Commission is calculated on the reduced basis.
+          received by My Light Holdings for the Qualifying Sale, excluding VAT,
+          duties, shipping, insurance, gift-wrapping, third-party services, and
+          any VAT refund paid to the Client. Where a discount or commission
+          reduction is applied to close a sale, it is recorded on the invoice by
+          code, and Commission is calculated on the reduced basis.
         </p>
         <h2>7. Referrals and attribution</h2>
         <p>
@@ -625,8 +635,8 @@
           the Mother Partner's code. The Commission Schedule, or the Mother
           Partner's Collaboration Agreement, sets out the share of each partner
           per referral type, so that every partner knows their share in advance.
-          My Light Holdings pays each partner's share directly. The Mother Partner is
-          recorded first and the Child Partner second on the invoice.
+          My Light Holdings pays each partner's share directly. The Mother
+          Partner is recorded first and the Child Partner second on the invoice.
         </p>
         <p>
           <strong>7.3 Independent visits.</strong> A partner who brings Clients
@@ -640,60 +650,62 @@
           if: (a) the referral was registered under clause 7.1; (b) the sale was
           made at a Participating Store, or through a channel My Light Holdings
           designates in the Commission Schedule; (c) the full price has been
-          received in cleared funds; (d) the sale has been signed off in
-          My Light Holdings' point-of-sale system by the sales consultant and a store
-          manager or team leader using their staff IDs; and (e) the sale is not
-          excluded by the Commission Schedule.
+          received in cleared funds; (d) the sale has been signed off in My
+          Light Holdings' point-of-sale system by the sales consultant and a
+          store manager or team leader using their staff IDs; and (e) the sale
+          is not excluded by the Commission Schedule.
         </p>
         <p>
           <strong>7.5 Competing claims.</strong> If two or more partners claim
-          the same Client, My Light Holdings decides attribution fairly, based on the
-          first valid registration, the Client's own account of who introduced
-          them, and its records. My Light Holdings' decision on attribution is final,
-          unless shown to be clearly wrong.
+          the same Client, My Light Holdings decides attribution fairly, based
+          on the first valid registration, the Client's own account of who
+          introduced them, and its records. My Light Holdings' decision on
+          attribution is final, unless shown to be clearly wrong.
         </p>
         <p>
-          <strong>7.6 Records.</strong> My Light Holdings' point-of-sale, CRM and App
-          records are proof of referrals, sales and Commission, unless you prove
-          otherwise. You may query any entry by notifying the Travel Trade Desk
-          through the App within 30 days of the sale date. Entries not queried
-          within that period are treated as accepted.
+          <strong>7.6 Records.</strong> My Light Holdings' point-of-sale, CRM
+          and App records are proof of referrals, sales and Commission, unless
+          you prove otherwise. You may query any entry by notifying the Travel
+          Trade Desk through the App within 30 days of the sale date. Entries
+          not queried within that period are treated as accepted.
         </p>
         <p>
           <strong>7.7 Existing clients.</strong> My Light Holdings may decline
-          Commission where the Client is already an active My Light Holdings client, or
-          was already introduced by another source, unless the Commission
-          Schedule says otherwise.
+          Commission where the Client is already an active My Light Holdings
+          client, or was already introduced by another source, unless the
+          Commission Schedule says otherwise.
         </p>
         <h2>8. Payment, currency, cash and tax</h2>
         <p>
-          <strong>8.1 Timing.</strong> My Light Holdings aims to pay approved Commission
-          within 48 hours of approval on Business Days. Where approval falls on
-          a weekend or public holiday, My Light Holdings aims to pay within 48 hours
-          after the next Business Day starts. These are service targets; a delay
-          does not entitle you to interest or damages unless it lasts more than
-          30 days after you have notified the Travel Trade Desk.
+          <strong>8.1 Timing.</strong> My Light Holdings aims to pay approved
+          Commission within 48 hours of approval on Business Days. Where
+          approval falls on a weekend or public holiday, My Light Holdings aims
+          to pay within 48 hours after the next Business Day starts. These are
+          service targets; a delay does not entitle you to interest or damages
+          unless it lasts more than 30 days after you have notified the Travel
+          Trade Desk.
         </p>
         <p>
           <strong>8.2 Currency.</strong> Partners based in South Africa (Region
           code SA) are paid in South African rand. International partners
-          (Region code GL) are paid in US dollars, converted at My Light Holdings' bank
-          rate on the date of payment where the sale was in rand.
+          (Region code GL) are paid in US dollars, converted at My Light
+          Holdings' bank rate on the date of payment where the sale was in rand.
         </p>
         <p>
           <strong>8.3 Method.</strong> Commission is paid by electronic transfer
           into the verified account in your name, or by another method agreed in
-          the App. My Light Holdings is not liable for a payment made into the account
-          details you supplied, even if they were wrong.
+          the App. My Light Holdings is not liable for a payment made into the
+          account details you supplied, even if they were wrong.
         </p>
         <p>
           <strong>8.4 Cash payments.</strong> Where cash payment is agreed, it
           is handed over in person, at a Participating Store, only by a store
-          manager or team leader. You must sign a receipt, and My Light Holdings will
-          photograph the signed receipt as proof of payment. Your signature on
-          the receipt is final proof that you received the amount shown. Cash
-          payments are subject to any reporting duty that applies to My Light Holdings
-          under the Financial Intelligence Centre Act 38 of 2001 or other law.
+          manager or team leader. You must sign a receipt, and My Light Holdings
+          will photograph the signed receipt as proof of payment. Your signature
+          on the receipt is final proof that you received the amount shown. Cash
+          payments are subject to any reporting duty that applies to My Light
+          Holdings under the Financial Intelligence Centre Act 38 of 2001 or
+          other law.
         </p>
         <p>
           <strong>8.5 Bank charges.</strong> Each party bears its own bank
@@ -710,16 +722,16 @@
             >8.7 Tax is your responsibility. You are solely responsible for
             declaring Commission and paying any income tax, VAT or other tax on
             it, in South Africa or any other country. If you are a registered
-            VAT vendor, you must give My Light Holdings a valid tax invoice before
-            payment. My Light Holdings may withhold or deduct any amount it is required
-            by law to withhold, and may report payments to the South African
-            Revenue Service.</strong
+            VAT vendor, you must give My Light Holdings a valid tax invoice
+            before payment. My Light Holdings may withhold or deduct any amount
+            it is required by law to withhold, and may report payments to the
+            South African Revenue Service.</strong
           >
         </p>
         <p>
-          <strong>8.8 Set-off.</strong> My Light Holdings may set off against any
-          Commission any amount you owe My Light Holdings under these Terms, including
-          amounts recoverable under clause 9.
+          <strong>8.8 Set-off.</strong> My Light Holdings may set off against
+          any Commission any amount you owe My Light Holdings under these Terms,
+          including amounts recoverable under clause 9.
         </p>
         <h2>9. Refunds, returns and recovery of Commission</h2>
         <p>
@@ -730,31 +742,32 @@
         </p>
         <p>
           <strong>9.2 Recovery.</strong> Where Commission has already been paid
-          on a sale that is later reversed, My Light Holdings may deduct the amount from
-          any future Commission due to you. If no future Commission becomes due
-          within 90 days, you must repay the balance within 30 days of
-          My Light Holdings' written request.
+          on a sale that is later reversed, My Light Holdings may deduct the
+          amount from any future Commission due to you. If no future Commission
+          becomes due within 90 days, you must repay the balance within 30 days
+          of My Light Holdings' written request.
         </p>
         <p>
-          <strong>9.3 Errors.</strong> My Light Holdings may correct any overpayment or
-          payment made in error, by deduction or by asking you to repay it.
+          <strong>9.3 Errors.</strong> My Light Holdings may correct any
+          overpayment or payment made in error, by deduction or by asking you to
+          repay it.
         </p>
         <p>
           <strong>9.4 VAT refunds.</strong> Tourist VAT refunds are handled by
-          the South African VAT refund authority, not by My Light Holdings. You must not
-          promise a Client any VAT refund outcome, and Commission is never paid
-          on the VAT element of a sale.
+          the South African VAT refund authority, not by My Light Holdings. You
+          must not promise a Client any VAT refund outcome, and Commission is
+          never paid on the VAT element of a sale.
         </p>
         <h2>10. Your obligations and conduct</h2>
         <p><strong>10.1 You must:</strong></p>
         <ul>
           <li>
-            give Clients accurate information about My Light Holdings, its products,
-            experiences and prices;
+            give Clients accurate information about My Light Holdings, its
+            products, experiences and prices;
           </li>
           <li>
-            use only the My Light Holdings Materials and wording that My Light Holdings supplies
-            or approves;
+            use only the My Light Holdings Materials and wording that My Light
+            Holdings supplies or approves;
           </li>
           <li>
             comply with all laws that apply to you, including consumer, tax,
@@ -785,12 +798,12 @@
             advantage in the programme;
           </li>
           <li>
-            send unsolicited electronic marketing in My Light Holdings' name, or in
-            breach of section 69 of POPIA;
+            send unsolicited electronic marketing in My Light Holdings' name, or
+            in breach of section 69 of POPIA;
           </li>
           <li>
-            bid on, register or use any My Light Holdings name or trade mark (or a
-            confusingly similar name) as a keyword, domain name, social-media
+            bid on, register or use any My Light Holdings name or trade mark (or
+            a confusingly similar name) as a keyword, domain name, social-media
             handle or business name;
           </li>
           <li>
@@ -798,8 +811,8 @@
             Commission on a sale you did not genuinely introduce; or
           </li>
           <li>
-            act in any way that harms the reputation of My Light Holdings or the Cape
-            Town Diamond Museum.
+            act in any way that harms the reputation of My Light Holdings or the
+            Cape Town Diamond Museum.
           </li>
         </ul>
         <p>
@@ -817,10 +830,10 @@
         </p>
         <h2>11. Licence to use the App</h2>
         <p>
-          <strong>11.1 Licence.</strong> My Light Holdings grants you a personal,
-          limited, non-exclusive, non-transferable and revocable licence to use
-          the App, for the sole purpose of participating in the programme, while
-          your account is active.
+          <strong>11.1 Licence.</strong> My Light Holdings grants you a
+          personal, limited, non-exclusive, non-transferable and revocable
+          licence to use the App, for the sole purpose of participating in the
+          programme, while your account is active.
         </p>
         <p>
           <strong>11.2 Account security.</strong> You must keep your login
@@ -843,9 +856,9 @@
         </p>
         <p>
           <strong>11.5 Third-party services.</strong> The App relies on
-          third-party hosting, messaging, CRM and payment providers. My Light Holdings
-          is not responsible for their acts or omissions, beyond its duties
-          under POPIA.
+          third-party hosting, messaging, CRM and payment providers. My Light
+          Holdings is not responsible for their acts or omissions, beyond its
+          duties under POPIA.
         </p>
         <p>
           <strong>11.6 App store terms.</strong> Where you download the App from
@@ -857,20 +870,20 @@
           <strong>12.1 Ownership.</strong> The App (including its source and
           object code, architecture, databases, workflows, business rules,
           commission logic, Partner ID structure, design, look and feel, text
-          and graphics) and all My Light Holdings Materials are owned by, or licensed
-          to, My Light Holdings (Pty) Ltd. They are protected by the Copyright
-          Act 98 of 1978, the Trade Marks Act 194 of 1993, the Designs Act 195
-          of 1993, the Patents Act 57 of 1978, the common law of unlawful
-          competition and passing off, and international treaties. Nothing in
-          these Terms transfers any of these rights to you.
+          and graphics) and all My Light Holdings Materials are owned by, or
+          licensed to, My Light Holdings (Pty) Ltd. They are protected by the
+          Copyright Act 98 of 1978, the Trade Marks Act 194 of 1993, the Designs
+          Act 195 of 1993, the Patents Act 57 of 1978, the common law of
+          unlawful competition and passing off, and international treaties.
+          Nothing in these Terms transfers any of these rights to you.
         </p>
         <p>
-          <strong>12.2 Limited use of My Light Holdings Materials.</strong> You may use
-          the My Light Holdings Materials made available in the App only to promote
-          My Light Holdings to genuine prospective Clients, exactly as supplied, and
-          only while your account is active. You may not alter them, combine
-          them with other brands, or imply any endorsement My Light Holdings has not
-          given.
+          <strong>12.2 Limited use of My Light Holdings Materials.</strong> You
+          may use the My Light Holdings Materials made available in the App only
+          to promote My Light Holdings to genuine prospective Clients, exactly
+          as supplied, and only while your account is active. You may not alter
+          them, combine them with other brands, or imply any endorsement My
+          Light Holdings has not given.
         </p>
         <p>
           <strong>12.3 Prohibition on copying.</strong>
@@ -906,8 +919,8 @@
             malware, ransomware or harmful code.</strong
           >
           Such conduct may also be an offence under the Cybercrimes Act 19 of
-          2020, and My Light Holdings may report it to the South African Police Service
-          and other authorities.
+          2020, and My Light Holdings may report it to the South African Police
+          Service and other authorities.
         </p>
         <p>
           <strong>12.6 Prohibition on reverse engineering.</strong>
@@ -928,19 +941,19 @@
         </p>
         <p>
           <strong>12.8 Feedback.</strong> Any suggestion or feedback you give
-          about the App or the programme may be used by My Light Holdings freely,
-          without payment, and you cede to My Light Holdings any rights in that
-          feedback.
+          about the App or the programme may be used by My Light Holdings
+          freely, without payment, and you cede to My Light Holdings any rights
+          in that feedback.
         </p>
         <p>
           <strong>12.9 Remedies.</strong> A breach of this clause 12 is a
-          material breach. My Light Holdings may immediately suspend or close your
-          account, withhold Commission connected with the breach pending
+          material breach. My Light Holdings may immediately suspend or close
+          your account, withhold Commission connected with the breach pending
           investigation, apply to any competent court (in South Africa or
           elsewhere) for an urgent interdict, and claim its damages. You will
-          pay My Light Holdings' legal costs of enforcing this clause on the scale as
-          between attorney and own client. These rights are in addition to any
-          other remedy at law.
+          pay My Light Holdings' legal costs of enforcing this clause on the
+          scale as between attorney and own client. These rights are in addition
+          to any other remedy at law.
         </p>
         <h2>13. Confidentiality</h2>
         <p>
@@ -960,8 +973,8 @@
         <p>
           <strong>13.3</strong> This clause does not apply to information that
           is public through no fault of yours, that you lawfully held before
-          receiving it from My Light Holdings, or that you must disclose by law or court
-          order (after telling My Light Holdings, where lawful).
+          receiving it from My Light Holdings, or that you must disclose by law
+          or court order (after telling My Light Holdings, where lawful).
         </p>
         <p>
           <strong>13.4</strong> This clause survives termination for three
@@ -970,35 +983,35 @@
         </p>
         <h2>14. Protection of personal information (POPIA)</h2>
         <p>
-          <strong>14.1 Your information.</strong> My Light Holdings is the responsible
-          party for the Personal Information you give about yourself. It
-          processes it to assess your application, verify your identity and bank
-          details, run the programme, attribute referrals, pay Commission, meet
-          tax, anti-money-laundering and other legal duties, prevent fraud, and
-          send you programme and trade communications.
+          <strong>14.1 Your information.</strong> My Light Holdings is the
+          responsible party for the Personal Information you give about
+          yourself. It processes it to assess your application, verify your
+          identity and bank details, run the programme, attribute referrals, pay
+          Commission, meet tax, anti-money-laundering and other legal duties,
+          prevent fraud, and send you programme and trade communications.
         </p>
         <p>
           <strong>14.2 Consent.</strong> By accepting these Terms you consent to
           that processing, including: (a) sharing your information with your
           employer or Mother Partner where clause 4.3 or 7.2 requires; (b)
-          sharing it with My Light Holdings' service providers (hosting, CRM, messaging
-          and payment providers) under written confidentiality and security
-          obligations; and (c) transferring it to, and storing it in, countries
-          outside South Africa where those providers operate, subject to the
-          protections required by section 72 of POPIA.
+          sharing it with My Light Holdings' service providers (hosting, CRM,
+          messaging and payment providers) under written confidentiality and
+          security obligations; and (c) transferring it to, and storing it in,
+          countries outside South Africa where those providers operate, subject
+          to the protections required by section 72 of POPIA.
         </p>
         <p>
           <strong>14.3 Client information.</strong>
           <strong
             >Where you submit a Client's Personal Information through the App,
             you warrant that you have lawfully collected it, that the Client
-            knows you are sharing it with My Light Holdings for the purpose of their
-            visit, and that you have the Client's consent or another lawful
-            basis to do so.</strong
+            knows you are sharing it with My Light Holdings for the purpose of
+            their visit, and that you have the Client's consent or another
+            lawful basis to do so.</strong
           >
-          My Light Holdings then processes it as a responsible party under its own
-          privacy notice. You must not submit Special Personal Information (such
-          as health, religious or biometric information) about any Client.
+          My Light Holdings then processes it as a responsible party under its
+          own privacy notice. You must not submit Special Personal Information
+          (such as health, religious or biometric information) about any Client.
         </p>
         <p>
           <strong>14.4 Security.</strong> My Light Holdings takes appropriate,
@@ -1016,10 +1029,10 @@
           lodge a complaint with the Information Regulator of South Africa.
         </p>
         <p>
-          <strong>14.6 Retention.</strong> My Light Holdings keeps your information for
-          as long as you participate and afterwards for as long as required for
-          tax, legal and record-keeping purposes, generally not less than five
-          years after your last payment.
+          <strong>14.6 Retention.</strong> My Light Holdings keeps your
+          information for as long as you participate and afterwards for as long
+          as required for tax, legal and record-keeping purposes, generally not
+          less than five years after your last payment.
         </p>
         <p>
           <strong>14.7 Marketing.</strong> You may opt out of trade marketing at
@@ -1037,35 +1050,35 @@
         </p>
         <p>
           <strong>15.2 No other warranties.</strong> Except as stated in these
-          Terms, the My Light Holdings Parties give no warranty about the App or the
-          programme, including any warranty of earnings, Client volumes or
+          Terms, the My Light Holdings Parties give no warranty about the App or
+          the programme, including any warranty of earnings, Client volumes or
           continued availability of the programme.
         </p>
         <p>
           <strong
-            >15.3 Excluded losses. To the extent permitted by law, no My Light Holdings
-            Party is liable to you for any indirect, consequential or special
-            loss, loss of profit, income or opportunity, loss of data, or
-            reputational loss, however caused, arising from the programme or the
-            App.</strong
+            >15.3 Excluded losses. To the extent permitted by law, no My Light
+            Holdings Party is liable to you for any indirect, consequential or
+            special loss, loss of profit, income or opportunity, loss of data,
+            or reputational loss, however caused, arising from the programme or
+            the App.</strong
           >
         </p>
         <p>
           <strong
             >15.4 Liability cap. To the extent permitted by law, the total
-            liability of all My Light Holdings Parties together to you, for all claims
-            arising from these Terms, the programme or the App, is limited to
-            the total Commission paid to you in the three months before the
-            event giving rise to the first claim.</strong
+            liability of all My Light Holdings Parties together to you, for all
+            claims arising from these Terms, the programme or the App, is
+            limited to the total Commission paid to you in the three months
+            before the event giving rise to the first claim.</strong
           >
         </p>
         <p>
           <strong
-            >15.5 Your indemnity. You indemnify and hold harmless the My Light Holdings
-            Parties against any claim, loss, damage, fine, penalty or cost
-            (including legal costs on the attorney and own client scale) arising
-            from your breach of these Terms, your misrepresentation to any
-            Client, your breach of any law (including POPIA, tax law or
+            >15.5 Your indemnity. You indemnify and hold harmless the My Light
+            Holdings Parties against any claim, loss, damage, fine, penalty or
+            cost (including legal costs on the attorney and own client scale)
+            arising from your breach of these Terms, your misrepresentation to
+            any Client, your breach of any law (including POPIA, tax law or
             anti-corruption law), or any claim by your employer, principal,
             Child Partner or Client relating to your conduct or
             Commission.</strong
@@ -1085,25 +1098,27 @@
           You may close your account at any time in the App settings.
         </p>
         <p>
-          <strong>16.2 Suspension.</strong> My Light Holdings may suspend your account,
-          or withhold Commission pending investigation, if it reasonably
-          suspects a breach of these Terms, fraud, inaccurate information, a
-          data-security risk, or conduct harmful to its reputation.
+          <strong>16.2 Suspension.</strong> My Light Holdings may suspend your
+          account, or withhold Commission pending investigation, if it
+          reasonably suspects a breach of these Terms, fraud, inaccurate
+          information, a data-security risk, or conduct harmful to its
+          reputation.
         </p>
         <p>
-          <strong>16.3 Immediate termination.</strong> My Light Holdings may terminate
-          immediately for a material breach, including any breach of clauses 10,
-          12, 13 or 14.
+          <strong>16.3 Immediate termination.</strong> My Light Holdings may
+          terminate immediately for a material breach, including any breach of
+          clauses 10, 12, 13 or 14.
         </p>
         <p>
           <strong>16.4 Effect of termination.</strong> On termination: (a) your
-          licence to use the App and the My Light Holdings Materials ends, and you must
-          stop using and delete them; (b) Commission approved before termination
-          will be paid under clause 8, subject to set-off and clause 9; (c)
-          referrals registered before termination whose sale completes within 30
-          days afterwards may be considered at My Light Holdings' discretion; and (d)
-          Commission connected with fraud, a material breach or a false referral
-          is not payable and, if already paid, must be repaid.
+          licence to use the App and the My Light Holdings Materials ends, and
+          you must stop using and delete them; (b) Commission approved before
+          termination will be paid under clause 8, subject to set-off and clause
+          9; (c) referrals registered before termination whose sale completes
+          within 30 days afterwards may be considered at My Light Holdings'
+          discretion; and (d) Commission connected with fraud, a material breach
+          or a false referral is not payable and, if already paid, must be
+          repaid.
         </p>
         <p>
           <strong>16.5 Survival.</strong> Clauses 1.2 to 1.4, 8.7, 8.8, 9, and
@@ -1111,33 +1126,34 @@
           nature is meant to survive.
         </p>
         <p>
-          <strong>16.6 Programme changes.</strong> My Light Holdings may suspend, change
-          or close the programme for all partners on 30 days' notice in the App.
-          Approved Commission will still be paid.
+          <strong>16.6 Programme changes.</strong> My Light Holdings may
+          suspend, change or close the programme for all partners on 30 days'
+          notice in the App. Approved Commission will still be paid.
         </p>
         <h2>17. Amendments and notices</h2>
         <p>
-          <strong>17.1 Amendments.</strong> My Light Holdings may amend these Terms by
-          publishing a new version in the App and notifying you by in-App
-          message or email at least 14 days before it takes effect. Changes
-          required by law, or to protect the security of the App, may take
-          effect immediately. If you do not agree with a change, you may close
-          your account before it takes effect. Your continued use of the App, or
-          your acceptance under clause 3.7, after that date is acceptance of the
-          new version.
+          <strong>17.1 Amendments.</strong> My Light Holdings may amend these
+          Terms by publishing a new version in the App and notifying you by
+          in-App message or email at least 14 days before it takes effect.
+          Changes required by law, or to protect the security of the App, may
+          take effect immediately. If you do not agree with a change, you may
+          close your account before it takes effect. Your continued use of the
+          App, or your acceptance under clause 3.7, after that date is
+          acceptance of the new version.
         </p>
         <p>
-          <strong>17.2 Notices to you.</strong> My Light Holdings may give notice by
-          in-App message, push notification, or email to the address in your
-          profile. A notice is received on the Business Day after it is sent.
+          <strong>17.2 Notices to you.</strong> My Light Holdings may give
+          notice by in-App message, push notification, or email to the address
+          in your profile. A notice is received on the Business Day after it is
+          sent.
         </p>
         <p>
-          <strong>17.3 Notices to My Light Holdings.</strong> Operational notices go to
-          the Travel Trade Desk at [●]@book2earn.com. Legal notices and the
-          service of legal process must be delivered by hand or courier to
-          My Light Holdings' chosen address in clause 1.1, marked for the attention of
-          the Directors, with a copy by email. My Light Holdings may change its address
-          by notice in the App.
+          <strong>17.3 Notices to My Light Holdings.</strong> Operational
+          notices go to the Travel Trade Desk at [●]@book2earn.com. Legal
+          notices and the service of legal process must be delivered by hand or
+          courier to My Light Holdings' chosen address in clause 1.1, marked for
+          the attention of the Directors, with a copy by email. My Light
+          Holdings may change its address by notice in the App.
         </p>
         <p>
           <strong>17.4 Electronic communications.</strong> You agree that
@@ -1158,40 +1174,41 @@
           party from seeking urgent relief.
         </p>
         <p>
-          <strong>18.3 Jurisdiction: Cape Town.</strong> You and My Light Holdings
-          submit to the exclusive jurisdiction of the High Court of South
-          Africa, Western Cape Division, Cape Town. Under section 45 of the
-          Magistrates' Courts Act 32 of 1944, both parties also consent to the
-          jurisdiction of the Magistrate's Court for the district of Cape Town,
-          even if the amount claimed exceeds that court's ordinary limit.
+          <strong>18.3 Jurisdiction: Cape Town.</strong> You and My Light
+          Holdings submit to the exclusive jurisdiction of the High Court of
+          South Africa, Western Cape Division, Cape Town. Under section 45 of
+          the Magistrates' Courts Act 32 of 1944, both parties also consent to
+          the jurisdiction of the Magistrate's Court for the district of Cape
+          Town, even if the amount claimed exceeds that court's ordinary limit.
         </p>
         <p>
-          <strong>18.4 Urgent relief elsewhere.</strong> Despite clause 18.3,
-          My Light Holdings may apply to any competent court, in South Africa or abroad,
-          for urgent interim relief to protect its intellectual property, the
-          App or Confidential Information.
+          <strong>18.4 Urgent relief elsewhere.</strong> Despite clause 18.3, My
+          Light Holdings may apply to any competent court, in South Africa or
+          abroad, for urgent interim relief to protect its intellectual
+          property, the App or Confidential Information.
         </p>
         <p>
           <strong>18.5 Certificate of amount.</strong> A certificate signed by
-          any director of My Light Holdings stating an amount you owe My Light Holdings is, on
-          its face, proof of that amount, unless you prove otherwise.
+          any director of My Light Holdings stating an amount you owe My Light
+          Holdings is, on its face, proof of that amount, unless you prove
+          otherwise.
         </p>
         <h2>19. General provisions</h2>
         <p>
           <strong>19.1 Whole agreement.</strong> These Terms, the Commission
-          Schedule, My Light Holdings' privacy notice and any signed Collaboration
-          Agreement are the whole agreement on the programme. No other
-          representation, promise or term binds either party.
+          Schedule, My Light Holdings' privacy notice and any signed
+          Collaboration Agreement are the whole agreement on the programme. No
+          other representation, promise or term binds either party.
         </p>
         <p>
           <strong>19.2 Cession.</strong> You may not cede, assign, delegate or
-          transfer any right or obligation under these Terms. My Light Holdings may cede
-          and delegate its rights and obligations to an affiliate or successor
-          in its business, on notice to you.
+          transfer any right or obligation under these Terms. My Light Holdings
+          may cede and delegate its rights and obligations to an affiliate or
+          successor in its business, on notice to you.
         </p>
         <p>
-          <strong>19.3 No waiver.</strong> Any relaxation or indulgence by
-          My Light Holdings does not waive its rights, and does not prevent it from
+          <strong>19.3 No waiver.</strong> Any relaxation or indulgence by My
+          Light Holdings does not waive its rights, and does not prevent it from
           enforcing these Terms strictly later.
         </p>
         <p>
@@ -1210,8 +1227,8 @@
         <p>
           <strong>19.6 Non-solicitation.</strong> While you participate and for
           12 months afterwards, you will not use information obtained through
-          the programme to solicit any My Light Holdings employee to leave My Light Holdings'
-          employment.
+          the programme to solicit any My Light Holdings employee to leave My
+          Light Holdings' employment.
         </p>
         <p>
           <strong>19.7 Language.</strong> These Terms are made in English. If
@@ -1224,8 +1241,8 @@
         <hr />
         <p>
           <em
-            >My Light Holdings (Pty) Ltd · Level 1, The Clock
-            Tower, V&amp;A Waterfront, Cape Town, 8001 · Travel Trade Desk:
+            >My Light Holdings (Pty) Ltd · Level 1, The Clock Tower, V&amp;A
+            Waterfront, Cape Town, 8001 · Travel Trade Desk:
             [●]@book2earn.com</em
           >
         </p>
