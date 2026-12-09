@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book2Earn</title>
+    <meta
+      name="description"
+      content="Book2Earn: the referral app for travel and hospitality professionals in Cape Town."
+    />
+    <link rel="icon" type="image/png" href="book2earn-icon-green.png" />
+    <link rel="apple-touch-icon" href="book2earn-icon-green.png" />
+    <!-- Brand font: Raleway -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Book2Earn brand guidelines */
+      :root {
+        --b2e-green: #37bb89;
+        --b2e-grey: #525252;
+        --b2e-bg: #f3f5f4;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+      }
+      body {
+        font-family:
+          "Raleway",
+          -apple-system,
+          Segoe UI,
+          Helvetica,
+          Arial,
+          sans-serif;
+        background: var(--b2e-bg);
+        color: var(--b2e-grey);
+        border-top: 4px solid var(--b2e-green);
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+      }
+      main {
+        text-align: center;
+        padding: 32px 24px;
+      }
+      .logo {
+        display: block;
+        width: min(420px, 80vw);
+        height: auto;
+        margin: 0 auto 36px;
+      }
+      main {
+        max-width: 640px;
+      }
+      h1 {
+        font-size: clamp(24px, 5vw, 32px);
+        font-weight: 600;
+        line-height: 1.25;
+        margin: 0 0 16px;
+      }
+      .intro {
+        font-size: 17px;
+        line-height: 1.6;
+        margin: 0 0 28px;
+      }
+      .features {
+        list-style: none;
+        padding: 0;
+        margin: 0 auto 36px;
+        text-align: left;
+        max-width: 480px;
+        display: grid;
+        gap: 14px;
+      }
+      .features li {
+        position: relative;
+        padding-left: 30px;
+        line-height: 1.5;
+      }
+      .features li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 5px;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--b2e-green);
+      }
+      .note {
+        font-size: 13px;
+        margin: 14px 0 0;
+      }
+      .terms-link {
+        display: inline-block;
+        padding: 14px 28px;
+        border: 2px solid var(--b2e-green);
+        border-radius: 8px;
+        color: var(--b2e-grey);
+        font-weight: 600;
+        font-size: 16px;
+        text-decoration: none;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .terms-link:hover,
+      .terms-link:focus-visible {
+        background: var(--b2e-green);
+        color: #fff;
+        outline: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img
+        class="logo"
+        src="book2earn-logo-horizontal.png"
+        alt="Book2Earn"
+        width="978"
+        height="164"
+      />
+      <h1>The referral app for travel and hospitality professionals</h1>
+      <p class="intro">
+        Book2Earn lets tour operators, guides, hotel teams, drivers, DMCs and
+        event organisers register the clients they introduce to our
+        participating stores in Cape Town, and follow every referral in one
+        place.
+      </p>
+      <ul class="features">
+        <li>Register a referral in the app before your clients visit.</li>
+        <li>
+          See where each referral stands: Registered, Pending, Approved or Paid.
+        </li>
+        <li>
+          Approved referral commission is paid quickly, with a target of 48
+          hours on business days.
+        </li>
+      </ul>
+      <a class="terms-link" href="terms.html"
+        >Read the Terms &amp; Conditions</a
+      >
+      <p class="note">
+        Referral commission is voluntary and subject to the Terms &amp;
+        Conditions.
+      </p>
+    </main>
+  </body>
+</html>
